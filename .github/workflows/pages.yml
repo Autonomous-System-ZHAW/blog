@@ -1,5 +1,7 @@
 # Baut den Blog mit Hugo und veröffentlicht ihn auf GitHub Pages (blog.aslz.ch).
-# Voraussetzung: Settings → Pages → Source = "GitHub Actions", Custom domain = blog.aslz.ch
+# Voraussetzung: Settings → Pages → Source = "GitHub Actions".
+# Die Adresse (baseURL) kommt aus den Pages-Einstellungen: ohne Custom domain
+# autonomous-system-zhaw.github.io/blog/ (bzw. demo.aslz.ch/blog/), mit Custom domain blog.aslz.ch.
 #
 # Absicherung: nur Actions von GitHub selbst, auf feste Commits festgelegt;
 # Hugo kommt direkt aus dem offiziellen Release und wird per SHA-256 geprüft.
@@ -26,6 +28,9 @@ env:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -40,8 +45,14 @@ jobs:
           tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP/hugo" hugo
           echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
 
+      # liefert die aktuelle Adresse der Seite (Custom domain, sonst github.io/blog)
+      - id: pages
+        uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
+
       - name: Blog bauen
-        run: hugo --minify --gc --destination "$GITHUB_WORKSPACE/_site"
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}
+        run: hugo --minify --gc --baseURL "${BASE_URL}/" --destination "$GITHUB_WORKSPACE/_site"
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
