@@ -52,7 +52,8 @@ jobs:
       - name: Build blog
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
-        run: hugo --minify --gc --baseURL "${BASE_URL}/" --destination "$GITHUB_WORKSPACE/_site"
+        # always https: Pages reports http:// until "Enforce HTTPS" is on
+        run: hugo --minify --gc --baseURL "${BASE_URL/#http:/https:}/" --destination "$GITHUB_WORKSPACE/_site"
 
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

@@ -11,6 +11,8 @@ summaryLength = 40
   description = "Notes from teaching, the lab and Formula Student: sensing, control, simulation."
   demos = "https://demo.aslz.ch/"
   github = "https://github.com/Autonomous-System-ZHAW"
+  # preview image when a link is shared (Teams, Slack, LinkedIn …), if a post sets none
+  images = ["images/og-default.png"]
 
 [taxonomies]
   tag = "tags"

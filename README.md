@@ -13,6 +13,8 @@ repo and are published at https://demo.aslz.ch/.
 | A post (text + images, plots, CSV) | `content/<project>/<post>/index.md`, files next to it |
 | Files used by several posts (PDFs, datasets) | `static/files/` → `/files/<file>` |
 | Look and feel | `assets/css/blog.css`, `layouts/` |
+| Preview image when a link is shared | `images: ["plot.png"]` in the post's front matter; default: `static/images/og-default.png` |
+| Font (Schibsted Grotesk, self-hosted) | `static/fonts/` |
 | Settings | `hugo.toml` |
 
 ## New project

@@ -5,6 +5,7 @@ author: "kaey"
 draft: false
 description: "The MPC drives the peanut track in the lab. The path matches the simulation well, but the simulation lagged behind when accelerating: the low-pass filter was to blame."
 tags: ["MPC", "Simulation", "Control"]
+images: ["path-compare-sim-real.png"]
 ---
 
 We tested the MPC on Athena, once in simulation and once with the real car in the lab.

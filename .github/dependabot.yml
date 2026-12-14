@@ -1,0 +1,13 @@
+# Dependabot proposes updates for the pinned GitHub Actions as pull requests.
+# Nothing is merged automatically: review the PR (the workflow builds it as a check), then merge.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
+    commit-message:
+      prefix: "ci"
