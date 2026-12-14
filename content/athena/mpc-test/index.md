@@ -1,58 +1,57 @@
 ---
-title: "MPC auf Athena: Simulation und echtes Auto im Vergleich"
+title: "MPC on Athena: simulation vs. the real car"
 date: 2026-12-13
 author: "kaey"
 draft: false
-description: "Der MPC fährt die Peanut-Strecke im Labor. Der Pfad passt gut zur Simulation, beim Beschleunigen hing die Simulation hinterher: Schuld war der Low-Pass-Filter."
-tags: ["MPC", "Simulation", "Regelung"]
+description: "The MPC drives the peanut track in the lab. The path matches the simulation well, but the simulation lagged behind when accelerating: the low-pass filter was to blame."
+tags: ["MPC", "Simulation", "Control"]
 ---
 
-Wir haben den MPC auf Athena getestet, einmal in der Simulation und einmal mit dem
-echten Auto im Labor. Beide fahren dieselbe Referenzstrecke, ein Oval mit Einschnürung
-in der Mitte ("Peanut"). Die Frage: Verhält sich die Simulation so wie das echte Auto?
+We tested the MPC on Athena, once in simulation and once with the real car in the lab.
+Both drive the same reference track, an oval pinched in the middle (the "peanut").
+The question: does the simulation behave like the real car?
 
-## Das echte Auto auf der Strecke
+## The real car on the track
 
 <video src="mpc-testing.mp4" controls muted playsinline preload="metadata" style="max-width:360px"></video>
 
-## Pfad: Simulation und Realität liegen nah beieinander
+## Path: simulation and reality are close
 
-{{< figure src="path-compare-sim-real.png" alt="Links der gefahrene Pfad von Simulation und echtem Auto über der Referenzstrecke, rechts der seitliche Abstand zur Referenz entlang der Runde" caption="Links: gefahrener Pfad in Runde 1 (grau die Referenz, blau Simulation, orange echtes Auto). Rechts: seitlicher Abstand zur Referenz entlang der Runde, positiv heisst links der Referenz." >}}
+{{< figure src="path-compare-sim-real.png" alt="Left: the path driven by the simulation and the real car over the reference track. Right: lateral distance to the reference along the lap" caption="Left: driven path in lap 1 (grey the reference, blue simulation, orange real car). Right: lateral distance to the reference along the lap, positive means left of the reference." >}}
 
-Beide Fahrten folgen der Referenz eng. Über die ganze Runde von rund 12 m bleibt die
-Abweichung unter 20 cm:
+Both runs follow the reference closely. Over the whole lap of about 12 m the deviation
+stays below 20 cm:
 
-- **Echtes Auto:** liegt fast durchgehend 5–12 cm links der Referenz, also eher aussen.
-  Der grösste Wert, rund 17 cm, liegt kurz nach dem Start.
-- **Simulation:** schwankt zwischen etwa −6 und +14 cm, das Maximum liegt ebenfalls
-  direkt nach dem Start.
+- **Real car:** almost always 5–12 cm left of the reference, i.e. towards the outside.
+  The largest value, about 17 cm, comes shortly after the start.
+- **Simulation:** varies between about −6 and +14 cm, with its maximum also right
+  after the start.
 
-Die Kurven sind ähnlich geformt, aber nicht deckungsgleich. Die Simulation bildet das
-Lenkverhalten also schon recht gut ab, ganz identisch ist es noch nicht.
+The curves have a similar shape but don't line up exactly. So the simulation already
+models the steering behaviour quite well, but not perfectly yet.
 
-## Geschwindigkeit: die Simulation beschleunigte viel zu langsam
+## Speed: the simulation accelerated far too slowly
 
-Beim ersten Vergleich fiel sofort auf, dass die Simulation viel länger braucht, um auf
-Tempo zu kommen.
+The first comparison showed straight away that the simulation takes much longer to
+get up to speed.
 
-{{< figure src="speed-plot-sim-real-old-low-pass.png" alt="Geschwindigkeit über der Zeit, oben Simulation mit altem Low-Pass-Filter, unten echtes Auto" caption="Vorher, alter Low-Pass-Filter. Links die Geschwindigkeit, oben Simulation, unten echtes Auto. Rechts das Verhältnis von Lokalisierung zu Ground Truth über der Krümmung." >}}
+{{< figure src="speed-plot-sim-real-old-low-pass.png" alt="Speed over time, top: simulation with the old low-pass filter, bottom: real car" caption="Before, old low-pass filter. Left: speed, top simulation, bottom real car. Right: ratio of localisation to ground truth over curvature." >}}
 
-Das echte Auto (unten) ist nach rund zwei Sekunden auf etwa 1 m/s, schiesst kurz auf
-1,15 m/s über und pendelt sich dann ein. Die Simulation (oben) springt zwar schnell auf
-0,4 m/s, kriecht danach aber über rund 40 Sekunden hoch, bis sie bei 1 m/s ankommt.
+The real car (bottom) reaches about 1 m/s within roughly two seconds, briefly overshoots
+to 1.15 m/s and then settles. The simulation (top) jumps to 0.4 m/s quickly, but then
+creeps up over about 40 seconds before it reaches 1 m/s.
 
-**Die Ursache:** Der MPC gibt die Geschwindigkeit in kleinen Schritten vor. In der
-Simulation lief dieser Vorgabe noch ein Low-Pass-Filter nach, der jeden dieser kleinen
-Schritte zusätzlich in noch kleinere Schritte aufteilte. Zusammen ergab das eine sehr
-träge Beschleunigung, die mit dem echten Auto nichts zu tun hatte.
+**The cause:** the MPC commands the speed in small steps. In the simulation, a low-pass
+filter followed that command and split each of those small steps into even smaller ones.
+Together this gave a very sluggish acceleration that had nothing to do with the real car.
 
-Der Filter sitzt im Geschwindigkeitsmodell der Simulation. Dieses bildet nach, wie das
-echte Auto auf einen Geschwindigkeitsbefehl reagiert: erst eine Totzeit, dann beim
-Anfahren eine kurze Verzögerung (der Motor hat keinen Sensor), danach folgt die
-Geschwindigkeit dem Befehl. Geändert haben wir nur diesen letzten Teil.
+The filter sits in the simulation's speed model. The model reproduces how the real car
+responds to a speed command: first a dead time, then a short delay when starting from
+standstill (the motor is sensorless), after which the speed follows the command.
+We only changed that last part.
 
-**Vorher** folgte die Geschwindigkeit dem Befehl beim Beschleunigen über einen
-Tiefpass mit der Zeitkonstante `TAU_UP`:
+**Before**, when accelerating, the speed followed the command through a low-pass
+filter with the time constant `TAU_UP`:
 
 ```python
 error = target - v
@@ -63,13 +62,13 @@ else:
     v += max(step, -DECEL_MAX * dt)  # coasting: never slower than the rolling friction allows
 ```
 
-Jeder kleine Schritt des MPC wurde so nur langsam exponentiell angefahren. Bis der
-Filter einen Schritt nachgeholt hatte, kam schon der nächste kleine Schritt.
+Each small MPC step was approached only slowly and exponentially. By the time the filter
+had caught up with one step, the next small step had already arrived.
 
-**Nachher** folgt die Geschwindigkeit kleinen Änderungen schnell, mit einer gemeinsamen
-Zeitkonstante `TAU_SPEED`, wie es der PID-Regler im VESC tut. Begrenzt wird die
-Beschleunigung stattdessen wie beim echten Motor durch das Strom-Limit, also durch eine
-maximale Beschleunigung `ACC_MAX`:
+**After**, the speed follows small changes quickly, with a single time constant
+`TAU_SPEED`, the way the PID controller in the VESC does. Instead, acceleration is
+limited the way it is on the real motor, by the current limit, i.e. a maximum
+acceleration `ACC_MAX`:
 
 ```python
 error = target - v
@@ -80,19 +79,19 @@ else:
     v += max(step, -DECEL_MAX * dt)  # coasting: rolling friction only, no active braking
 ```
 
-Das Ergebnis mit dem angepassten Modell:
+The result with the adjusted model:
 
-{{< figure src="speed-plot-sim-real.png" alt="Geschwindigkeit über der Zeit, oben Simulation mit angepasstem Low-Pass-Filter, unten echtes Auto" caption="Nachher, angepasster Low-Pass-Filter. Gleicher Aufbau wie oben." >}}
+{{< figure src="speed-plot-sim-real.png" alt="Speed over time, top: simulation with the adjusted low-pass filter, bottom: real car" caption="After, adjusted low-pass filter. Same layout as above." >}}
 
-Jetzt erreicht die Simulation 1 m/s nach rund 12 Sekunden statt nach 40. Das ist deutlich
-näher am echten Auto, aber noch nicht gleich: Das echte Auto braucht dafür nur etwa zwei
-Sekunden, und die Simulation kennt das kurze Überschwingen am Anfang nicht.
+The simulation now reaches 1 m/s after about 12 seconds instead of 40. That is much
+closer to the real car, but not the same yet: the real car only needs about two
+seconds, and the simulation doesn't show the short overshoot at the start.
 
-Nebenbei zeigen die rechten Plots, wie gut die Lokalisierung die Geschwindigkeit trifft.
-In der Simulation liegt sie meist innerhalb von ±3 % der Ground Truth, beim echten
-Auto innerhalb von etwa ±5 %, mit einzelnen Ausreissern in den Kurven.
+As a side note, the plots on the right show how well the localisation estimates the
+speed. In simulation it is mostly within ±3 % of ground truth, on the real car within
+about ±5 %, with a few outliers in the curves.
 
-## Wie es weitergeht
+## What's next
 
-Der Pfad passt, die Beschleunigung ist besser, aber noch nicht dort, wo sie sein soll.
-Als Nächstes muss die Simulation beim Anfahren noch näher an das echte Auto kommen.
+The path matches, the acceleration is better, but not where it should be yet.
+Next, the simulation needs to get closer to the real car when pulling away.

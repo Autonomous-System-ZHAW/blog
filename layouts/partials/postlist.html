@@ -1,12 +1,12 @@
-{{/* Erwartet dict "pages" und optional "project" (true = Projektname anzeigen) */}}
+{{/* Expects dict "pages" and optionally "project" (true = show the project name) */}}
 <ol class="posts">
 {{ range .pages }}
  <li><a href="{{ .RelPermalink }}">
-  <span class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>{{ if $.project }}{{ with .CurrentSection }} · {{ .Title }}{{ end }}{{ end }}</span>
+  <span class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>{{ if $.project }}{{ with .CurrentSection }} · {{ .Title }}{{ end }}{{ end }}</span>
   <h2>{{ .Title }}</h2>
   {{ with .Description }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary | plainify | truncate 180 }}</p>{{ end }}
  </a></li>
 {{ else }}
- <li class="empty">Noch keine Beiträge.</li>
+ <li class="empty">No posts yet.</li>
 {{ end }}
 </ol>

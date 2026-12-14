@@ -2,10 +2,11 @@
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 date: {{ .Date }}
 draft: true
+author: ""
 description: ""
 tags: []
 ---
 
-Text hier. Bilder einfach in denselben Ordner legen und so einbinden:
+Text goes here. Put images in the same folder and include them like this:
 
-![Beschreibung](bild.jpg)
+![Description](image.jpg)

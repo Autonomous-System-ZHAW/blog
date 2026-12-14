@@ -1,15 +1,15 @@
 # blog.aslz.ch
 
-Hugo-Blog von Autonomous Systems ZHAW. Ein Ordner pro Projekt in `content/<projekt>/`. Aufbau in `README.md`.
-Stil wie demo.aslz.ch (eigenes Repo): Deutsch, Stein/Schwarz/Ziegelrot, Schibsted Grotesk.
-Deployment: `.github/workflows/pages.yml` bei Push auf `main`. Actions nur von GitHub, auf Commit-SHA festgelegt; keine Drittanbieter-Actions einführen.
+Hugo blog of Autonomous Systems ZHAW. One folder per project in `content/<project>/`. Structure in `README.md`.
+Language: English (British spelling). Style as demo.aslz.ch (separate repo): stone/black/brick red, Schibsted Grotesk.
+Deployment: `.github/workflows/pages.yml` on push to `main`. Only GitHub's own actions, pinned to commit SHAs; do not introduce third-party actions.
 
-## Beitrag aus Rohmaterial erstellen
+## Creating a post from raw material
 
-Rohmaterial liegt in `rohmaterial/<projekt>/<thema>/` (wird nicht veröffentlicht).
-Daraus wird `content/<projekt>/<thema>/index.md`:
-- Front Matter wie `archetypes/default.md`, immer `draft: true`.
-- Fehlt `content/<projekt>/_index.md`, anlegen.
-- Nur Bilder/Dateien in den Beitragsordner kopieren, die im Text vorkommen; Plots aus CSV als SVG oder PNG erzeugen.
-- Sprache Deutsch (Schweizer Schreibung, kein ß), sachlich; Fachbegriffe englisch lassen. Nichts erfinden, was nicht im Rohmaterial steht; Lücken als Frage an die Person melden.
-- Danach `hugo -D` bauen und prüfen.
+Raw material lives in `raw/<project>/<topic>/` (not published; the repo is public, though).
+It becomes `content/<project>/<topic>/index.md`:
+- Front matter as in `archetypes/default.md`, always `draft: true`.
+- If `content/<project>/_index.md` is missing, create it.
+- Only copy images/files into the post folder that the text uses; generate plots from CSV as SVG or PNG.
+- English, British spelling, factual tone. Don't invent anything that isn't in the raw material; report gaps to the person as questions.
+- Then build with `hugo -D` and check the output.

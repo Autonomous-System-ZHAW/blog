@@ -1,4 +1,4 @@
 ---
 title: "Blog"
-description: "Berichte aus Lehre, Labor und Formula Student."
+description: "Notes from teaching, the lab and Formula Student."
 ---

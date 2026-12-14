@@ -1,5 +1,5 @@
 ---
 title: "Athena"
-description: "Beiträge rund um das Fahrzeug Athena: Regelung, Lokalisierung, Tests in Simulation und Labor."
+description: "Posts about the Athena vehicle: control, localisation, tests in simulation and in the lab."
 weight: 10
 ---

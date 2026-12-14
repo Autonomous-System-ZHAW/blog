@@ -1,13 +1,14 @@
-# Hugo-Konfiguration für https://blog.aslz.ch/
-# Lokal testen:  hugo server -D   (dann http://localhost:1313/)
+# Hugo configuration for https://blog.aslz.ch/
+# Local preview:  hugo server -D   (then http://localhost:1313/)
+# In CI the baseURL is taken from the GitHub Pages settings (see .github/workflows/pages.yml).
 baseURL = "https://blog.aslz.ch/"
-locale = "de-ch"
+locale = "en-gb"
 title = "Blog · Autonomous Systems ZHAW"
 enableRobotsTXT = false
 summaryLength = 40
 
 [params]
-  description = "Berichte aus Lehre, Labor und Formula Student: Sensorik, Regelung, Simulation."
+  description = "Notes from teaching, the lab and Formula Student: sensing, control, simulation."
   demos = "https://demo.aslz.ch/"
   github = "https://github.com/Autonomous-System-ZHAW"
 
@@ -15,7 +16,7 @@ summaryLength = 40
   tag = "tags"
 
 [markup.goldmark.renderer]
-  # erlaubt rohes HTML in Markdown, z. B. <iframe> für eine Demo
+  # allows raw HTML in Markdown, e.g. <video> or an <iframe> with a demo
   unsafe = true
 
 [markup.highlight]

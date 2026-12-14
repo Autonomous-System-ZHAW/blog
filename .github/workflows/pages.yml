@@ -1,12 +1,12 @@
-# Baut den Blog mit Hugo und veröffentlicht ihn auf GitHub Pages (blog.aslz.ch).
-# Voraussetzung: Settings → Pages → Source = "GitHub Actions".
-# Die Adresse (baseURL) kommt aus den Pages-Einstellungen: ohne Custom domain
-# autonomous-system-zhaw.github.io/blog/ (bzw. demo.aslz.ch/blog/), mit Custom domain blog.aslz.ch.
+# Builds the blog with Hugo and publishes it to GitHub Pages (blog.aslz.ch).
+# Requirement: Settings → Pages → Source = "GitHub Actions".
+# The address (baseURL) comes from the Pages settings: without a custom domain
+# autonomous-system-zhaw.github.io/blog/ (i.e. demo.aslz.ch/blog/), with one blog.aslz.ch.
 #
-# Absicherung: nur Actions von GitHub selbst, auf feste Commits festgelegt;
-# Hugo kommt direkt aus dem offiziellen Release und wird per SHA-256 geprüft.
-# Hugo aktualisieren: HUGO_VERSION und HUGO_SHA256 (aus hugo_<version>_checksums.txt) anpassen.
-name: Blog veröffentlichen
+# Hardening: only GitHub's own actions, pinned to commit SHAs;
+# Hugo is downloaded from the official release and verified by SHA-256.
+# To update Hugo: change HUGO_VERSION and HUGO_SHA256 (from hugo_<version>_checksums.txt).
+name: Publish blog
 
 on:
   push:
@@ -36,7 +36,7 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Hugo installieren
+      - name: Install Hugo
         run: |
           file="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
           curl -fsSL -o "$RUNNER_TEMP/$file" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/$file"
@@ -45,11 +45,11 @@ jobs:
           tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP/hugo" hugo
           echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
 
-      # liefert die aktuelle Adresse der Seite (Custom domain, sonst github.io/blog)
+      # provides the site's current address (custom domain, otherwise github.io/blog)
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
 
-      - name: Blog bauen
+      - name: Build blog
         env:
           BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: hugo --minify --gc --baseURL "${BASE_URL}/" --destination "$GITHUB_WORKSPACE/_site"

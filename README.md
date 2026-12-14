@@ -1,47 +1,50 @@
 # Blog · Autonomous Systems ZHAW
 
-Erscheint unter **https://blog.aslz.ch/**. Gebaut wird automatisch per GitHub Actions
-bei jedem Push auf `main` (`.github/workflows/pages.yml`). Die interaktiven Demos liegen
-in einem eigenen Repo und erscheinen unter https://demo.aslz.ch/.
+Published at **https://blog.aslz.ch/**. Built automatically by GitHub Actions on every
+push to `main` (`.github/workflows/pages.yml`). The interactive demos live in a separate
+repo and are published at https://demo.aslz.ch/.
 
-## Wo kommt was hin?
+## What goes where?
 
-| Was | Wohin |
-|-----|-------|
-| Rohmaterial (Notizen, Fotos, Daten), nicht öffentlich | `rohmaterial/<projekt>/<thema>/`, siehe `rohmaterial/README.md` |
-| Ein Projekt-Blog | `content/<projekt>/` mit einer `_index.md` (Titel, Beschreibung) |
-| Ein Beitrag (Text + Bilder, Plots, CSV) | `content/<projekt>/<beitrag>/index.md`, Dateien daneben |
-| Dateien für mehrere Beiträge (PDFs, Datensätze) | `static/files/` → `/files/<datei>` |
-| Aussehen | `assets/css/blog.css`, `layouts/` |
-| Einstellungen | `hugo.toml` |
+| What | Where |
+|------|-------|
+| Raw material (notes, photos, data), not published | `raw/<project>/<topic>/`, see `raw/README.md` |
+| A project blog | `content/<project>/` with an `_index.md` (title, description) |
+| A post (text + images, plots, CSV) | `content/<project>/<post>/index.md`, files next to it |
+| Files used by several posts (PDFs, datasets) | `static/files/` → `/files/<file>` |
+| Look and feel | `assets/css/blog.css`, `layouts/` |
+| Settings | `hugo.toml` |
 
-## Neues Projekt
+## New project
 
-Ordner `content/<projekt>/` anlegen und darin eine `_index.md`:
+Create a folder `content/<project>/` with an `_index.md` inside:
 
 ```yaml
 ---
 title: "Athena"
-description: "Unser autonomes Fahrzeug für Formula Student."
-weight: 10        # Reihenfolge auf der Startseite, kleiner = weiter oben
+description: "Our autonomous vehicle for Formula Student."
+weight: 10        # order on the home page, lower = further up
 ---
 ```
 
-## Neuer Beitrag
+It then shows up on the blog home page automatically and gets its own page at
+`/<project>/`.
+
+## New post
 
 ```sh
-hugo new content/<projekt>/<beitrag>/index.md
+hugo new content/<project>/<post>/index.md
 ```
 
-Oder einen bestehenden Beitragsordner kopieren. Bilder neben die `index.md` legen und
-relativ einbinden: `![Beschreibung](bild.jpg)`.
+Or copy an existing post folder. Put images next to `index.md` and include them with a
+relative path: `![Description](image.jpg)`.
 
-Neue Beiträge starten mit `draft: true` und erscheinen erst online, wenn das auf `false` steht.
+New posts start with `draft: true` and only go online once that is set to `false`.
 
-## Lokal ansehen
+## Local preview
 
 ```sh
 hugo server -D
 ```
 
-→ http://localhost:1313/ (`-D` zeigt auch Entwürfe).
+→ http://localhost:1313/ (`-D` also shows drafts).
