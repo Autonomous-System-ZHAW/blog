@@ -14,7 +14,7 @@ The question: does the simulation behave like the real car?
 
 ## The real car on the track
 
-<video src="mpc-testing.mp4" controls muted playsinline preload="metadata" style="max-width:360px"></video>
+{{< video src="mpc-testing.mp4" poster="mpc-testing-poster.jpg" caption="Athena on the peanut track in the lab (22 s, muted by default)." >}}
 
 ## Path: simulation and reality are close
 

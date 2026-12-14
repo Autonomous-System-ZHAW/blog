@@ -41,6 +41,20 @@ hugo new content/<project>/<post>/index.md
 Or copy an existing post folder. Put images next to `index.md` and include them with a
 relative path: `![Description](image.jpg)`.
 
+Plots and wide images: use the figure shortcode. It is shown wider than the text and opens
+at full size on click (`class="narrow"` keeps it at text width):
+
+```
+{{< figure src="plot.png" alt="What the plot shows" caption="Caption text." >}}
+```
+
+Videos: use the video shortcode with a still image that is shown before playing
+(e.g. `ffmpeg -ss 8 -i clip.mp4 -frames:v 1 clip-poster.jpg`):
+
+```
+{{< video src="clip.mp4" poster="clip-poster.jpg" caption="Caption text." >}}
+```
+
 New posts start with `draft: true` and only go online once that is set to `false`.
 
 ## Local preview

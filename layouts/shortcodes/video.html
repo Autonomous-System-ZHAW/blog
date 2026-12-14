@@ -1,0 +1,13 @@
+{{- /* Video from the post folder, with a still image shown before it plays.
+       Usage: {{< video src="clip.mp4" poster="clip-poster.jpg" caption="…" >}}
+       Portrait videos (phone) are limited in height; muted by default, sound can be switched on. */ -}}
+{{- $src := .Page.Resources.Get (.Get "src") -}}
+{{- $poster := "" -}}
+{{- with .Get "poster" }}{{ with $.Page.Resources.Get . }}{{ $poster = . }}{{ end }}{{ end -}}
+<figure class="video">
+ <video src="{{ with $src }}{{ .RelPermalink }}{{ else }}{{ $.Get "src" }}{{ end }}" controls muted playsinline preload="none"
+ {{- with $poster }} poster="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}"{{ end }}></video>
+ {{- with .Get "caption" }}
+ <figcaption>{{ . | markdownify }}</figcaption>
+ {{- end }}
+</figure>

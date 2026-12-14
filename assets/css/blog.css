@@ -4,7 +4,7 @@
 @font-face{font-family:"Schibsted Grotesk";font-style:normal;font-weight:400 700;font-display:swap;src:url("../fonts/schibsted-grotesk-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 :root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pan:light-dark(#fff,#211f1c);--ink:light-dark(#141210,#ece9e4);--mut:light-dark(#5d5850,#a49e95);--line:light-dark(#cfcac2,#3a3632);--acc:#c8371e;--acc2:light-dark(#1d5f8a,#6fb0dc)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto}.narrow{max-width:760px}
 .top{padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
@@ -32,6 +32,13 @@ h1{font-size:clamp(32px,5vw,48px);line-height:1.05;text-wrap:balance;margin:0 0 
 .prose a{color:var(--acc2)}
 .prose img,.prose video,.prose iframe{display:block;max-width:100%;height:auto;margin:1.4em 0;border:1px solid var(--line);background:var(--pan)}
 .prose iframe{width:100%;aspect-ratio:16/10}
+/* figures may be wider than the text: up to the page width (1080px), centred on the column */
+.prose figure.wide{width:min(1080px,calc(100vw - 2*max(5vw,16px)));margin-left:50%;transform:translateX(-50%)}
+.prose figure a{display:block;cursor:zoom-in}
+.prose figure img{width:100%;margin:0}
+.prose figure figcaption{margin-top:8px;max-width:760px}
+.prose figure.wide figcaption{margin-inline:auto;padding-inline:0}
+.prose figure.video video{width:auto;max-width:100%;max-height:min(70vh,640px);margin:0;background:#000}
 .prose figure{margin:1.4em 0}.prose figcaption{font-size:14px;color:var(--mut)}
 .prose blockquote{margin:1.2em 0;padding:.2em 0 .2em 18px;border-left:3px solid var(--acc);color:var(--mut)}
 .prose code{font-size:.9em;overflow-wrap:anywhere}

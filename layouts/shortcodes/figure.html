@@ -1,0 +1,14 @@
+{{- /* Figure, wider than the text column by default; click opens the image at full size.
+       Usage: {{< figure src="plot.png" alt="…" caption="…" >}}
+       Optional: class="narrow" keeps it at text width. */ -}}
+{{- $src := .Get "src" -}}
+{{- $url := $src -}}
+{{- $img := .Page.Resources.Get $src -}}
+{{- with $img }}{{ $url = .RelPermalink }}{{ end -}}
+<figure class="{{ .Get "class" | default "wide" }}">
+ <a href="{{ $url }}"><img src="{{ $url }}" alt="{{ .Get "alt" }}" loading="lazy"
+ {{- with $img }}{{ if in (slice "png" "jpeg" "webp" "gif") .MediaType.SubType }} width="{{ .Width }}" height="{{ .Height }}"{{ end }}{{ end }}></a>
+ {{- with .Get "caption" }}
+ <figcaption>{{ . | markdownify }}</figcaption>
+ {{- end }}
+</figure>
