@@ -1,0 +1,62 @@
+# Baut den Blog mit Hugo und veröffentlicht ihn auf GitHub Pages (blog.aslz.ch).
+# Voraussetzung: Settings → Pages → Source = "GitHub Actions", Custom domain = blog.aslz.ch
+#
+# Absicherung: nur Actions von GitHub selbst, auf feste Commits festgelegt;
+# Hugo kommt direkt aus dem offiziellen Release und wird per SHA-256 geprüft.
+# Hugo aktualisieren: HUGO_VERSION und HUGO_SHA256 (aus hugo_<version>_checksums.txt) anpassen.
+name: Blog veröffentlichen
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.172.1
+  HUGO_SHA256: 13d36715c8ec7a9996fa7a7e37cc16e21d7199f044aabb4a8a3cc139d860f37f
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Hugo installieren
+        run: |
+          file="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -fsSL -o "$RUNNER_TEMP/$file" "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/$file"
+          echo "${HUGO_SHA256}  $RUNNER_TEMP/$file" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/hugo"
+          tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP/hugo" hugo
+          echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+
+      - name: Blog bauen
+        run: hugo --minify --gc --destination "$GITHUB_WORKSPACE/_site"
+
+      - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        with:
+          path: _site
+
+  deploy:
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

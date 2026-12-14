@@ -1,0 +1,5 @@
+# Hugo-Build-Ausgaben
+public/
+_site/
+resources/_gen/
+.hugo_build.lock

@@ -1,0 +1,9 @@
+{{ define "main" }}
+<article class="band"><div class="wrap narrow">
+ <p class="kick">{{ with .CurrentSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }} · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "02.01.2006" }}</time>{{ with .Params.author }} · {{ . }}{{ end }}</p>
+ <h1>{{ .Title }}</h1>
+ {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+ {{ with .GetTerms "tags" }}<ul class="tags">{{ range . }}<li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>{{ end }}</ul>{{ end }}
+ <div class="prose">{{ .Content }}</div>
+</div></article>
+{{ end }}

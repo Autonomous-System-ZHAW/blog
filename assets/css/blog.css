@@ -1,0 +1,49 @@
+/* Blog im Stil von demo.aslz.ch: Stein, Schwarz, Ziegelrot; Schibsted Grotesk */
+:root{color-scheme:light dark;--bg:light-dark(#e7e4df,#171513);--pan:light-dark(#fff,#211f1c);--ink:light-dark(#141210,#ece9e4);--mut:light-dark(#5d5850,#a49e95);--line:light-dark(#cfcac2,#3a3632);--acc:#c8371e;--acc2:light-dark(#1d5f8a,#6fb0dc)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Schibsted Grotesk",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto}.narrow{max-width:760px}
+.top{padding:14px max(5vw,16px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;font-size:14px}
+.top a{text-decoration:none}.top nav{display:flex;gap:18px}.top nav a{color:var(--mut)}
+.top nav a:hover,.top nav a[aria-current]{color:var(--ink)}.top nav a[aria-current]{font-weight:700}
+.brand b,.kick b{color:var(--acc)}
+.band{padding:clamp(32px,5vw,72px) max(5vw,16px)}
+.kick{font-size:14px;color:var(--mut);margin:0 0 14px;letter-spacing:.02em}
+h1{font-size:clamp(32px,5vw,48px);line-height:1.05;text-wrap:balance;margin:0 0 .35em}
+.lead{color:var(--mut);font-size:19px;margin:0 0 20px}
+.posts{list-style:none;padding:0;margin:clamp(24px,4vw,40px) 0 0;display:grid;gap:14px}
+.posts a{display:block;background:var(--pan);border:1px solid var(--line);padding:18px 20px;text-decoration:none;transition:border-color .15s,transform .15s}
+.posts a:hover{border-color:var(--ink);transform:translateY(-2px)}
+.posts a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.posts time{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.posts h2{font-size:22px;line-height:1.2;margin:2px 0 6px}
+.posts p{margin:0;color:var(--mut);font-size:15px}
+.posts .empty{color:var(--mut)}
+.tags{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:6px}
+.tags a{display:inline-block;font-size:12px;border:1px solid var(--line);padding:2px 8px;text-decoration:none}
+.tags a:hover{border-color:var(--ink)}.tags.big a{font-size:15px;padding:4px 10px}
+.prose h2{font-size:clamp(24px,3vw,30px);line-height:1.15;margin:1.6em 0 .4em}
+.prose h3{font-size:20px;margin:1.4em 0 .3em}
+.prose a{color:var(--acc2)}
+.prose img,.prose video,.prose iframe{display:block;max-width:100%;height:auto;margin:1.4em 0;border:1px solid var(--line);background:var(--pan)}
+.prose iframe{width:100%;aspect-ratio:16/10}
+.prose figure{margin:1.4em 0}.prose figcaption{font-size:14px;color:var(--mut)}
+.prose blockquote{margin:1.2em 0;padding:.2em 0 .2em 18px;border-left:3px solid var(--acc);color:var(--mut)}
+.prose code{font-size:.9em;overflow-wrap:anywhere}
+.prose :not(pre)>code{background:var(--pan);border:1px solid var(--line);padding:0 4px}
+.prose pre{overflow-x:auto;padding:14px 16px;font-size:14px;line-height:1.5;border:1px solid var(--line)}
+.prose table{border-collapse:collapse;width:100%;display:block;overflow-x:auto;font-size:15px}
+.prose th,.prose td{border:1px solid var(--line);padding:6px 10px;text-align:left}
+.prose hr{border:0;border-top:1px solid var(--line);margin:2em 0}
+footer{padding:0 max(5vw,16px) 40px}footer .wrap{border-top:1px solid var(--line);padding-top:16px;font-size:14px;color:var(--mut);display:flex;flex-wrap:wrap;gap:6px 24px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.posts a:hover{transform:none}}
+.sub{font-size:14px;font-weight:500;color:var(--mut);letter-spacing:.02em;margin:clamp(28px,4vw,40px) 0 10px}
+.sub+.posts{margin-top:0}
+.posts .meta{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.projects{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px}
+.projects a{display:flex;flex-direction:column;gap:4px;height:100%;background:var(--pan);border:1px solid var(--line);border-top:3px solid var(--acc);padding:14px 16px;text-decoration:none;transition:border-color .15s}
+.projects a:hover{border-color:var(--ink);border-top-color:var(--acc)}
+.projects b{font-size:19px}.projects span{font-size:14px;color:var(--mut)}.projects small{margin-top:auto;padding-top:6px;font-size:12px;color:var(--mut)}
+.kick a{text-decoration:none}.kick a:hover{color:var(--ink)}

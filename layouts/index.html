@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="band"><div class="wrap narrow">
+ <p class="kick"><b>●</b> Blog</p>
+ <h1>Aus Labor, Lehre und Formula Student</h1>
+ {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+
+ {{ with site.Sections.ByWeight }}
+ <h2 class="sub">Projekte</h2>
+ <ul class="projects">
+ {{ range . }}
+  <li><a href="{{ .RelPermalink }}"><b>{{ .Title }}</b>{{ with .Description }}<span>{{ . }}</span>{{ end }}<small>{{ len .RegularPages }} {{ cond (eq (len .RegularPages) 1) "Beitrag" "Beiträge" }}</small></a></li>
+ {{ end }}
+ </ul>
+ {{ end }}
+
+ <h2 class="sub">Neueste Beiträge</h2>
+ {{ partial "postlist.html" (dict "pages" site.RegularPages.ByDate.Reverse "project" true) }}
+</div></section>
+{{ end }}

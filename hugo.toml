@@ -1,0 +1,26 @@
+# Hugo-Konfiguration für https://blog.aslz.ch/
+# Lokal testen:  hugo server -D   (dann http://localhost:1313/)
+baseURL = "https://blog.aslz.ch/"
+locale = "de-ch"
+title = "Blog · Autonomous Systems ZHAW"
+enableRobotsTXT = false
+summaryLength = 40
+
+[params]
+  description = "Berichte aus Lehre, Labor und Formula Student: Sensorik, Regelung, Simulation."
+  demos = "https://demo.aslz.ch/"
+  github = "https://github.com/Autonomous-System-ZHAW"
+
+[taxonomies]
+  tag = "tags"
+
+[markup.goldmark.renderer]
+  # erlaubt rohes HTML in Markdown, z. B. <iframe> für eine Demo
+  unsafe = true
+
+[markup.highlight]
+  noClasses = true
+  style = "monokai"
+
+[outputs]
+  home = ["HTML", "RSS"]

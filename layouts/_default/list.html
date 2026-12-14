@@ -1,0 +1,9 @@
+{{ define "main" }}
+<section class="band"><div class="wrap narrow">
+ <p class="kick"><a href="{{ site.Home.RelPermalink }}">← Blog</a>{{ if eq .Kind "term" }} · Tag{{ else if eq .Kind "section" }} · Projekt{{ end }}</p>
+ <h1>{{ .Title }}</h1>
+ {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+ {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
+ {{ partial "postlist.html" (dict "pages" .RegularPages.ByDate.Reverse "project" (ne .Kind "section")) }}
+</div></section>
+{{ end }}
