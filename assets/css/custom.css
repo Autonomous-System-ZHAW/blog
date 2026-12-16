@@ -26,4 +26,6 @@ html,body{font-family:"Schibsted Grotesk",system-ui,sans-serif}
 .content figure.video video{display:block;width:auto;max-width:100%;max-height:min(70vh,640px);background:#000;border-radius:8px}
 
 /* vehicles overview (content/vehicles/_index.md): same image area for every card */
-.content .hextra-card img.hextra-card-image{height:240px;width:100%;object-fit:contain;padding:20px;background:#fff}
+.content .hextra-card img.hextra-card-image{height:300px;width:100%;object-fit:contain;padding:24px;background:#fff}
+/* pages with toc: false (e.g. the vehicles overview): give the empty TOC column to the content */
+.hextra-toc:empty{display:none}
