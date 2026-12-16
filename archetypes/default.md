@@ -4,6 +4,7 @@ date: {{ .Date }}
 draft: true
 author: ""
 description: ""
+vehicles: []   # e.g. ["athena"] or ["nina"]
 tags: []
 images: []   # preview image for sharing, e.g. ["plot.png"] from this folder
 ---

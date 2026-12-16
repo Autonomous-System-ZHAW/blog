@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article class="band head"><div class="wrap narrow">
+ <p class="kick"><a href="{{ .CurrentSection.RelPermalink }}">← {{ .CurrentSection.Title }}</a>{{ with .Params.kind }} · {{ . }}{{ end }}{{ with .Params.year }} · {{ . }}{{ end }}</p>
+ <h1>{{ .Title }}</h1>
+ {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+ <dl class="facts">
+  {{ with .GetTerms "vehicles" }}<dt>Vehicle</dt><dd>{{ range $i, $p := . }}{{ if $i }}, {{ end }}<a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a>{{ end }}</dd>{{ end }}
+  {{ with .Params.students }}<dt>Students</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+  {{ with .Params.supervisors }}<dt>Supervisors</dt><dd>{{ delimit . ", " }}</dd>{{ end }}
+ </dl>
+ {{ with .Params.links }}<p class="links">{{ range . }}<a href="{{ index . 1 }}">{{ index . 0 }}{{ if hasPrefix (index . 1) "http" }} ↗{{ end }}</a>{{ end }}</p>{{ end }}
+ <div class="prose">{{ .Content }}</div>
+</div></article>
+{{ end }}

@@ -4,19 +4,20 @@ date: 2026-12-14
 draft: false
 description: "What this blog is about and how a post comes together."
 tags: ["Blog"]
+aliases: ["/general/welcome/"]
 ---
 
 Alongside the [interactive demos](https://demo.aslz.ch/), this is where we write about
-what happens in the lab and at Formula Student: measurements, failures, insights.
+what happens in the lab and on our research vehicles: measurements, failures, insights.
 
 ## How a post comes together
 
-Each project has its own folder under `content/`, and each post a subfolder inside it.
+Each post has its own folder under `content/blog/`.
 That subfolder holds an `index.md` with the text, plus everything that belongs to it:
 images, plots, videos, CSV files.
 
 ```text
-content/general/
+content/blog/
 └── welcome/
     ├── index.md
     └── sketch.svg

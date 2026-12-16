@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
 <link rel="canonical" href="{{ .Permalink }}">
@@ -14,14 +15,20 @@
 </head>
 <body>
 <header class="top"><div class="wrap">
- <a class="brand" href="{{ site.Params.demos }}"><b>●</b> Autonomous Systems · ZHAW</a>
- <nav><a href="{{ site.Params.demos }}">Demos</a><a href="{{ site.Home.RelPermalink }}" aria-current="page">Blog</a></nav>
+ <a class="brand" href="{{ site.Home.RelPermalink }}"><b>●</b> Autonomous Systems · ZHAW</a>
+ {{- $here := .Section }}
+ <nav>
+  {{- range slice "vehicles" "student-work" "blog" }}{{ with site.GetPage . }}
+  <a href="{{ .RelPermalink }}"{{ if eq $here .Section }} aria-current="page"{{ end }}>{{ .Title }}</a>{{ end }}{{ end }}
+  <a href="{{ site.Params.demos }}">Demos</a>
+ </nav>
 </div></header>
 <main>{{ block "main" . }}{{ end }}</main>
-<footer><div class="wrap">
+<footer><div class="wrap"><div class="foot">
  <span>Autonomous Systems · ZHAW</span>
+ <a href="{{ site.Params.demos }}">Demos</a>
  <a href="{{ site.Params.github }}">GitHub</a>
  <a href="{{ site.Home.RelPermalink }}index.xml">RSS</a>
-</div></footer>
+</div></div></footer>
 </body>
 </html>

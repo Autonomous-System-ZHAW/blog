@@ -1,19 +1,28 @@
 {{ define "main" }}
-<section class="band"><div class="wrap narrow">
- <p class="kick"><b>●</b> Blog</p>
- <h1>From the lab, the classroom and Formula Student</h1>
- {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+{{- $vehicles := (site.GetPage "vehicles").Pages.ByWeight }}
+{{- $work := where site.RegularPages "Section" "student-work" }}
+{{- $posts := where site.RegularPages "Section" "blog" }}
+<section class="intro"><div class="wrap">
+ <h1 class="big">Research vehicles<br> for autonomous driving</h1>
+ <div class="introsub">
+  {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  <p class="stats"><a href="{{ (site.GetPage "vehicles").RelPermalink }}">{{ len $vehicles }} vehicles</a> · <a href="{{ (site.GetPage "student-work").RelPermalink }}">{{ len $work }} student {{ cond (eq (len $work) 1) "project" "projects" }}</a> · <a href="{{ (site.GetPage "blog").RelPermalink }}">{{ len $posts }} {{ cond (eq (len $posts) 1) "post" "posts" }}</a></p>
+ </div>
+ <ul class="tiles">{{ range $i, $p := $vehicles }}{{ partial "vehicle-tile.html" (dict "page" $p "n" (add $i 1)) }}{{ end }}</ul>
+</div></section>
 
- {{ with site.Sections.ByWeight }}
- <h2 class="sub">Projects</h2>
- <ul class="projects">
- {{ range . }}
-  <li><a href="{{ .RelPermalink }}"><b>{{ .Title }}</b>{{ with .Description }}<span>{{ . }}</span>{{ end }}<small>{{ len .RegularPages }} {{ cond (eq (len .RegularPages) 1) "post" "posts" }}</small></a></li>
- {{ end }}
- </ul>
- {{ end }}
+<section class="band"><div class="wrap">
+ {{ partial "sechead.html" (dict "title" "Student work" "url" (site.GetPage "student-work").RelPermalink) }}
+ {{ partial "postlist.html" (dict "pages" (first 5 $work.ByDate.Reverse) "empty" "The first project pages are being prepared.") }}
+</div></section>
 
- <h2 class="sub">Latest posts</h2>
- {{ partial "postlist.html" (dict "pages" site.RegularPages.ByDate.Reverse "project" true) }}
+<section class="band"><div class="wrap">
+ {{ partial "sechead.html" (dict "title" "Latest posts" "url" (site.GetPage "blog").RelPermalink) }}
+ {{ partial "postlist.html" (dict "pages" (first 5 $posts.ByDate.Reverse) "empty" "No posts yet.") }}
+</div></section>
+
+<section class="band"><div class="wrap">
+ {{ partial "sechead.html" (dict "title" "Interactive demos" "url" site.Params.demos "label" "demo.aslz.ch") }}
+ {{ partial "demolist.html" hugo.Data.demos }}
 </div></section>
 {{ end }}

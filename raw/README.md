@@ -8,7 +8,7 @@ not part of the site build.
 
 ```
 raw/
-└── <project>/            same name as the project folder in content/, e.g. athena
+└── <vehicle>/            same key as in content/vehicles/, e.g. athena or nina
     └── <topic>/          one folder per planned post
         ├── notes.md      bullet points are enough (template: _template/notes.md)
         ├── photo1.jpg

@@ -1,9 +1,9 @@
 {{ define "main" }}
-<section class="band"><div class="wrap narrow">
- <p class="kick"><a href="{{ site.Home.RelPermalink }}">← Blog</a>{{ if eq .Kind "term" }} · Tag{{ else if eq .Kind "section" }} · Project{{ end }}</p>
+<section class="band head"><div class="wrap">
+ {{ if eq .Kind "term" }}<p class="kick"><a href="{{ (site.GetPage "tags").RelPermalink }}">← Tags</a></p>{{ end }}
  <h1>{{ .Title }}</h1>
  {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
  {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
- {{ partial "postlist.html" (dict "pages" .RegularPages.ByDate.Reverse "project" (ne .Kind "section")) }}
+ {{ partial "postlist.html" (dict "pages" .RegularPages.ByDate.Reverse "empty" "No posts yet.") }}
 </div></section>
 {{ end }}

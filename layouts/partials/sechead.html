@@ -1,0 +1,2 @@
+{{/* Section heading with optional "All" link. dict "title", optional "url", "label" */}}
+<div class="sechead"><h2>{{ .title }}</h2>{{ with .url }}<a href="{{ . }}">{{ $.label | default "All" }} →</a>{{ end }}</div>

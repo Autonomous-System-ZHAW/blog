@@ -1,12 +1,16 @@
-{{/* Expects dict "pages" and optionally "project" (true = show the project name) */}}
-<ol class="posts">
+{{/* Expects dict "pages"; optional "empty" (text when there are none) */}}
+<ol class="list">
 {{ range .pages }}
  <li><a href="{{ .RelPermalink }}">
-  <span class="meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>{{ if $.project }}{{ with .CurrentSection }} · {{ .Title }}{{ end }}{{ end }}</span>
-  <h2>{{ .Title }}</h2>
-  {{ with .Description }}<p>{{ . }}</p>{{ else }}<p>{{ .Summary | plainify | truncate 180 }}</p>{{ end }}
+  <span class="meta">
+   {{- if eq .Section "student-work" }}{{ with .Params.year }}{{ . }}{{ end }}{{ with .Params.kind }} · {{ . }}{{ end }}
+   {{- else }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>{{ end }}
+   {{- with .GetTerms "vehicles" }}<br>{{ delimit (apply . "partial" "linktitle.html" ".") ", " }}{{ end -}}
+  </span>
+  <span class="txt"><b>{{ .Title }}</b>
+  {{ with .Description }}<span>{{ . }}</span>{{ else }}<span>{{ .Summary | plainify | truncate 160 }}</span>{{ end }}</span>
  </a></li>
 {{ else }}
- <li class="empty">No posts yet.</li>
+ <li class="empty">{{ $.empty | default "Nothing here yet." }}</li>
 {{ end }}
 </ol>

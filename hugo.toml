@@ -3,12 +3,12 @@
 # In CI the baseURL is taken from the GitHub Pages settings (see .github/workflows/pages.yml).
 baseURL = "https://blog.aslz.ch/"
 locale = "en-gb"
-title = "Blog · Autonomous Systems ZHAW"
+title = "Autonomous Systems ZHAW"
 enableRobotsTXT = false
 summaryLength = 40
 
 [params]
-  description = "Notes from teaching, the lab and Formula Student: sensing, control, simulation."
+  description = "Nina, Athena and Nova: research vehicles for autonomous driving at ZHAW, the student work done on them, and notes from the lab."
   demos = "https://demo.aslz.ch/"
   github = "https://github.com/Autonomous-System-ZHAW"
   # preview image when a link is shared (Teams, Slack, LinkedIn …), if a post sets none
@@ -16,6 +16,7 @@ summaryLength = 40
 
 [taxonomies]
   tag = "tags"
+  vehicle = "vehicles"
 
 [markup.goldmark.renderer]
   # allows raw HTML in Markdown, e.g. <video> or an <iframe> with a demo

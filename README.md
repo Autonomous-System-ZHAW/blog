@@ -1,41 +1,48 @@
-# Blog · Autonomous Systems ZHAW
+# Autonomous Systems ZHAW: vehicles, student work, blog
 
-Published at **https://blog.aslz.ch/**. Built automatically by GitHub Actions on every
-push to `main` (`.github/workflows/pages.yml`). The interactive demos live in a separate
-repo and are published at https://demo.aslz.ch/.
+Published at **https://blog.aslz.ch/** (later possibly https://aslz.ch/). Built automatically
+by GitHub Actions on every push to `main` (`.github/workflows/pages.yml`). The interactive
+demos live in a separate repo and are published at https://demo.aslz.ch/.
+
+The home page shows the **vehicles**, the **student work** done on them, the latest
+**blog posts** and the **demos**. Student work and posts are assigned to a vehicle with
+`vehicles: ["athena"]` in their front matter and then appear on that vehicle's page.
 
 ## What goes where?
 
 | What | Where |
 |------|-------|
-| Raw material (notes, photos, data), not published | `raw/<project>/<topic>/`, see `raw/README.md` |
-| A project blog | `content/<project>/` with an `_index.md` (title, description) |
-| A post (text + images, plots, CSV) | `content/<project>/<post>/index.md`, files next to it |
-| Files used by several posts (PDFs, datasets) | `static/files/` → `/files/<file>` |
+| Raw material (notes, photos, data), not published | `raw/<vehicle>/<topic>/`, see `raw/README.md` |
+| A vehicle (text, facts, photo) | `content/vehicles/<key>/_index.md`, images next to it |
+| A piece of student work | `content/student-work/<name>/index.md` (`hugo new student-work/<name>/index.md`) |
+| A blog post (text + images, plots, CSV) | `content/blog/<post>/index.md`, files next to it |
+| Demos shown on the home and vehicle pages | `data/demos.yaml` |
+| Files used by several pages (PDFs, datasets) | `static/files/` → `/files/<file>` |
 | Look and feel | `assets/css/blog.css`, `layouts/` |
-| Preview image when a link is shared | `images: ["plot.png"]` in the post's front matter; default: `static/images/og-default.png` |
+| Preview image when a link is shared | `images: ["plot.png"]` in the front matter; default: `static/images/og-default.png` |
 | Font (Schibsted Grotesk, self-hosted) | `static/fonts/` |
 | Settings | `hugo.toml` |
 
-## New project
+## New vehicle
 
-Create a folder `content/<project>/` with an `_index.md` inside:
+Create `content/vehicles/<key>/_index.md` (see `nina` or `athena`): `title`, `tagline`,
+`description`, `weight` (order), `images: ["photo.jpg"]`, `scale` (e.g. "full scale"), optional `tileImageHeight` (photo height in the tile, default "340px"),
+`facts` (rows of the fact table) and `links`. The text below the front matter appears on the
+vehicle page. `<key>` is what posts and student work use in `vehicles: [...]`.
 
-```yaml
----
-title: "Athena"
-description: "Our autonomous vehicle for Formula Student."
-weight: 10        # order on the home page, lower = further up
----
+## New student work
+
+```sh
+hugo new student-work/<name>/index.md
 ```
 
-It then shows up on the blog home page automatically and gets its own page at
-`/<project>/`.
+Fill in the front matter (year, kind, vehicles, description; students only with their
+consent). It stays a draft until `draft: false`.
 
 ## New post
 
 ```sh
-hugo new content/<project>/<post>/index.md
+hugo new blog/<post>/index.md
 ```
 
 Or copy an existing post folder. Put images next to `index.md` and include them with a
