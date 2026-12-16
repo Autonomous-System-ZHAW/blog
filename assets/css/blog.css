@@ -31,6 +31,7 @@ h1{font-size:clamp(38px,5.6vw,66px);line-height:1.02;letter-spacing:-.02em;text-
 h1.big{font-size:clamp(40px,7.4vw,96px);line-height:.95;letter-spacing:-.035em;margin:clamp(12px,3vw,40px) 0 0;text-wrap:initial}
 .introsub{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px 40px;padding:24px 0 26px;border-bottom:1px solid var(--ink)}
 .introsub .lead{margin:0;max-width:46ch}
+.introsub .note{margin:8px 0 0;font-size:15px;color:var(--mut)}
 .stats{margin:0;font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
 .stats a{text-decoration:none}.stats a:hover{color:var(--acc)}
 .tiles{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:16px}

@@ -5,7 +5,7 @@
 <section class="intro"><div class="wrap">
  <h1 class="big">Research vehicles<br> for autonomous driving</h1>
  <div class="introsub">
-  {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
+  <div>{{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}{{ with .Params.note }}<p class="note">{{ . }}</p>{{ end }}</div>
   <p class="stats"><a href="{{ (site.GetPage "vehicles").RelPermalink }}">{{ len $vehicles }} vehicles</a> · <a href="{{ (site.GetPage "student-work").RelPermalink }}">{{ len $work }} student {{ cond (eq (len $work) 1) "project" "projects" }}</a> · <a href="{{ (site.GetPage "blog").RelPermalink }}">{{ len $posts }} {{ cond (eq (len $posts) 1) "post" "posts" }}</a></p>
  </div>
  <ul class="tiles">{{ range $i, $p := $vehicles }}{{ partial "vehicle-tile.html" (dict "page" $p "n" (add $i 1)) }}{{ end }}</ul>
