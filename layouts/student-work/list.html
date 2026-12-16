@@ -1,8 +1,0 @@
-{{ define "main" }}
-<section class="band head"><div class="wrap">
- <h1>{{ .Title }}</h1>
- {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
- {{ with .Content }}<div class="prose">{{ . }}</div>{{ end }}
- {{ partial "postlist.html" (dict "pages" .RegularPages.ByDate.Reverse "empty" "The first project pages are being prepared.") }}
-</div></section>
-{{ end }}

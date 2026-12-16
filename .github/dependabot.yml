@@ -1,4 +1,4 @@
-# Dependabot proposes updates for the pinned GitHub Actions as pull requests.
+# Dependabot proposes updates for the pinned GitHub Actions and the Hextra theme submodule as pull requests.
 # Nothing is merged automatically: review the PR (the workflow builds it as a check), then merge.
 version: 2
 updates:
@@ -11,3 +11,11 @@ updates:
         patterns: ["*"]
     commit-message:
       prefix: "ci"
+
+  # theme submodule (themes/hextra): check the Hextra release notes before merging
+  - package-ecosystem: gitsubmodule
+    directory: /
+    schedule:
+      interval: monthly
+    commit-message:
+      prefix: "theme"

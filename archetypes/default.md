@@ -2,9 +2,9 @@
 title: "{{ replace .File.ContentBaseName "-" " " | title }}"
 date: {{ .Date }}
 draft: true
-author: ""
+authors:
+  - name: ""
 description: ""
-vehicles: []   # e.g. ["athena"] or ["nina"]
 tags: []
 images: []   # preview image for sharing, e.g. ["plot.png"] from this folder
 ---
