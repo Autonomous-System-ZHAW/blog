@@ -1,8 +1,0 @@
-{{ define "main" }}
-<section class="band head"><div class="wrap">
- <h1>{{ .Title }}</h1>
- <ul class="tags big">
- {{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.Title }} <small>{{ .Count }}</small></a></li>{{ end }}
- </ul>
-</div></section>
-{{ end }}

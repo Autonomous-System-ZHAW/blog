@@ -1,7 +1,0 @@
-{{ define "main" }}
-<section class="band head"><div class="wrap">
- <h1>{{ .Title }}</h1>
- {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
- <ul class="tiles">{{ range $i, $p := .Pages.ByWeight }}{{ partial "vehicle-tile.html" (dict "page" $p "n" (add $i 1)) }}{{ end }}</ul>
-</div></section>
-{{ end }}

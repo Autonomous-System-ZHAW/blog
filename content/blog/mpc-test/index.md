@@ -1,10 +1,10 @@
 ---
 title: "MPC on Athena: simulation vs. the real car"
 date: 2026-12-13
-author: "kaey"
+authors:
+  - name: "kaey"
 draft: false
 description: "The MPC drives the peanut track in the lab. The path matches the simulation well, but the simulation lagged behind when accelerating: the low-pass filter was to blame."
-vehicles: ["athena"]
 tags: ["MPC", "Simulation", "Control"]
 aliases: ["/athena/mpc-test/"]
 images: ["path-compare-sim-real.png"]

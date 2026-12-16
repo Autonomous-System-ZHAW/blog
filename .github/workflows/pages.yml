@@ -4,7 +4,8 @@
 # autonomous-system-zhaw.github.io/blog/ (i.e. demo.aslz.ch/blog/), with one blog.aslz.ch.
 #
 # Hardening: only GitHub's own actions, pinned to commit SHAs;
-# Hugo is downloaded from the official release and verified by SHA-256.
+# Hugo is downloaded from the official release and verified by SHA-256;
+# the Hextra theme is a git submodule pinned to a fixed commit.
 # To update Hugo: change HUGO_VERSION and HUGO_SHA256 (from hugo_<version>_checksums.txt).
 name: Publish blog
 
@@ -35,6 +36,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          submodules: true # theme: themes/hextra (pinned to a tag, see README)
 
       - name: Install Hugo
         run: |

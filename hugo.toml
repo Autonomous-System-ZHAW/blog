@@ -1,30 +1,79 @@
-# Hugo configuration for https://blog.aslz.ch/
+# Hugo configuration for https://blog.aslz.ch/ with the Hextra theme (themes/hextra, git submodule pinned to a release tag).
 # Local preview:  hugo server -D   (then http://localhost:1313/)
 # In CI the baseURL is taken from the GitHub Pages settings (see .github/workflows/pages.yml).
 baseURL = "https://blog.aslz.ch/"
 locale = "en-gb"
 title = "Autonomous Systems ZHAW"
+theme = "hextra"
 enableRobotsTXT = false
+enableInlineShortcodes = true
 summaryLength = 40
+
+[markup.goldmark.renderer]
+  # allows raw HTML in Markdown, e.g. <video> or an <iframe> with a demo
+  unsafe = true
+[markup.highlight]
+  noClasses = false
+
+[taxonomies]
+  tag = "tags"
+
+[outputs]
+  home = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+
+[[menus.main]]
+  name = "Vehicles"
+  pageRef = "/vehicles"
+  weight = 1
+[[menus.main]]
+  name = "Student work"
+  pageRef = "/student-work"
+  weight = 2
+[[menus.main]]
+  name = "Blog"
+  pageRef = "/blog"
+  weight = 3
+[[menus.main]]
+  name = "Demos"
+  url = "https://demo.aslz.ch/"
+  weight = 4
+[[menus.main]]
+  name = "Search"
+  weight = 5
+  [menus.main.params]
+    type = "search"
+[[menus.main]]
+  name = "GitHub"
+  url = "https://github.com/Autonomous-System-ZHAW"
+  weight = 6
+  [menus.main.params]
+    icon = "github"
 
 [params]
   description = "Nina, Athena and Nova: research vehicles for autonomous driving at ZHAW, the student work done on them, and notes from the lab."
   demos = "https://demo.aslz.ch/"
   github = "https://github.com/Autonomous-System-ZHAW"
-  # preview image when a link is shared (Teams, Slack, LinkedIn …), if a post sets none
+  # preview image when a link is shared (Teams, Slack, LinkedIn …), if a page sets none
   images = ["images/og-default.png"]
-
-[taxonomies]
-  tag = "tags"
-  vehicle = "vehicles"
-
-[markup.goldmark.renderer]
-  # allows raw HTML in Markdown, e.g. <video> or an <iframe> with a demo
-  unsafe = true
-
-[markup.highlight]
-  noClasses = true
-  style = "monokai"
-
-[outputs]
-  home = ["HTML", "RSS"]
+  [params.navbar]
+    displayTitle = true
+    displayLogo = false
+  [params.footer]
+    displayCopyright = false
+    displayPoweredBy = false
+  [params.theme]
+    default = "system"
+    displayToggle = true
+  [params.page]
+    width = "wide"
+  [params.blog.list]
+    displayTags = true
+  # Search runs fully in the browser. The FlexSearch library is vendored in assets/lib/flexsearch/
+  # (v0.8.143, Apache-2.0) so the build does not download anything from a CDN.
+  [params.search]
+    enable = true
+    type = "flexsearch"
+    [params.search.flexsearch]
+      index = "content"
+      js = "lib/flexsearch/flexsearch.bundle.min.js"

@@ -1,6 +1,0 @@
-{{/* Expects a list of demos from data/demos.yaml */}}
-<ul class="demos">
-{{ range . }}
- <li><a href="{{ .url }}"><b>{{ .title }} <span aria-hidden="true">↗</span></b><span>{{ .description }}</span></a></li>
-{{ end }}
-</ul>
