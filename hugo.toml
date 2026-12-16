@@ -63,8 +63,8 @@ summaryLength = 40
     displayCopyright = false
     displayPoweredBy = false
   [params.theme]
-    default = "system"
-    displayToggle = true
+    default = "light"   # light only: the photos are cut out on white
+    displayToggle = false
   [params.page]
     width = "wide"
   [params.blog.list]

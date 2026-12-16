@@ -13,8 +13,6 @@ html,body{font-family:"Schibsted Grotesk",system-ui,sans-serif}
 .hextra-feature-card img.img-nina{bottom:24px;left:50%;transform:translateX(-50%);height:320px;width:auto;mix-blend-mode:multiply}
 .hextra-feature-card img.img-athena{bottom:40px;left:50%;transform:translateX(-50%);width:min(78%,440px);mix-blend-mode:multiply}
 @media (max-width:640px){.hextra-feature-card.vcard{min-height:400px}.hextra-feature-card img.img-nina{height:250px}}
-/* photos on white: soften in dark mode instead of a bright box */
-html.dark .hextra-feature-card img.img-nina,html.dark .hextra-feature-card img.img-athena{mix-blend-mode:normal;border-radius:12px}
 
 /* figure and video shortcodes (layouts/_shortcodes/) */
 .content figure{margin:1.6em 0}
@@ -25,10 +23,7 @@ html.dark .hextra-feature-card img.img-nina,html.dark .hextra-feature-card img.i
 .content figure.photo a{background:#f1efeb;padding:clamp(12px,3vw,32px);border-radius:8px}
 .content figure.photo img{mix-blend-mode:multiply;border-radius:0}
 .content figure.photo.hero img{max-height:380px;object-fit:contain}
-html.dark .content figure.photo a{background:transparent;padding:0}
-html.dark .content figure.photo img{mix-blend-mode:normal;border-radius:8px}
 .content figure.video video{display:block;width:auto;max-width:100%;max-height:min(70vh,640px);background:#000;border-radius:8px}
 
 /* vehicles overview (content/vehicles/_index.md): same image area for every card */
 .content .hextra-card img.hextra-card-image{height:240px;width:100%;object-fit:contain;padding:20px;background:#fff}
-html.dark .content .hextra-card img.hextra-card-image{background:#fff;border-radius:0}
