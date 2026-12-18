@@ -1,0 +1,16 @@
+{{- /* 360° view from pre-rendered frames (e.g. a Cycles turntable from Blender): drag or arrow keys to turn.
+       Usage: {{< turntable dir="turntable" alt="…" caption="…" >}}
+       dir: folder next to index.md with the frames, named so they sort in turn order (f000.webp, f001.webp, …).
+       The script is assets/js/turntable.js; frames load only when the view comes near the screen. */ -}}
+{{- $frames := sort (.Page.Resources.Match (printf "%s/*.webp" (.Get "dir"))) "Name" -}}
+{{- if not $frames }}{{ errorf "turntable: no .webp frames in %s/ of %s" (.Get "dir") .Page.File.Path }}{{ end -}}
+{{- $urls := slice }}{{ range $frames }}{{ $urls = $urls | append .RelPermalink }}{{ end -}}
+{{- $first := index $frames 0 -}}
+{{- $js := resources.Get "js/turntable.js" | minify | fingerprint -}}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+<figure class="turntable-figure">
+ <div class="turntable" data-frames="{{ $urls | jsonify }}" tabindex="0" role="img" aria-label="{{ .Get "alt" }}, 360° view: drag or use the arrow keys to turn">
+  <img src="{{ $first.RelPermalink }}" alt="{{ .Get "alt" }}" width="{{ $first.Width }}" height="{{ $first.Height }}" draggable="false">
+ </div>
+ <figcaption>{{ with .Get "caption" }}{{ . | markdownify }} {{ end }}<span class="model-hint">Drag to turn it.</span></figcaption>
+</figure>

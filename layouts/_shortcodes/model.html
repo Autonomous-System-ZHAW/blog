@@ -1,0 +1,18 @@
+{{- /* Interactive 3D model (drag to rotate, scroll or pinch to zoom), rendered with model-viewer.
+       Usage: {{< model src="athena.glb" poster="athena-3d-poster.webp" alt="…" caption="…" >}}
+       poster: still image shown until the model has loaded (optional).
+       env: lighting (HDR image), default the studio HDRI in static/lib/model-viewer/env/.
+       The .glb sits next to index.md; export it from Blender as glTF 2.0 (.glb) with Draco compression.
+       model-viewer and the Draco decoder are vendored in static/lib/model-viewer/ (no CDN). */ -}}
+{{- $src := .Get "src" -}}
+{{- with .Page.Resources.Get $src }}{{ $src = .RelPermalink }}{{ end -}}
+{{- $poster := .Get "poster" -}}
+{{- with and $poster (.Page.Resources.Get $poster) }}{{ $poster = .RelPermalink }}{{ end -}}
+{{- /* emitted with every model: a module script with the same URL only runs once */}}
+<script>self.ModelViewerElement = Object.assign(self.ModelViewerElement || {}, {dracoDecoderLocation: {{ "lib/model-viewer/draco/" | relURL }}});</script>
+<script type="module" src="{{ "lib/model-viewer/model-viewer.min.js" | relURL }}"></script>
+<figure class="model">
+ <model-viewer src="{{ $src }}" alt="{{ .Get "alt" }}" camera-controls touch-action="pan-y"
+  interaction-prompt="none" camera-orbit="{{ .Get "orbit" | default "-35deg 70deg auto" }}" environment-image="{{ .Get "env" | default "lib/model-viewer/env/studio_small_08_1k.hdr" | relURL }}" shadow-intensity="1" shadow-softness="0.7" exposure="1.5" loading="lazy"{{ with $poster }} poster="{{ . }}"{{ end }}></model-viewer>
+ <figcaption>{{ with .Get "caption" }}{{ . | markdownify }} {{ end }}<span class="model-hint">Drag to rotate, scroll or pinch to zoom.</span></figcaption>
+</figure>

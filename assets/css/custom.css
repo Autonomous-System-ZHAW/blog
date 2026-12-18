@@ -29,3 +29,13 @@ html,body{font-family:"Schibsted Grotesk",system-ui,sans-serif}
 .content .hextra-card img.hextra-card-image{height:300px;width:100%;object-fit:contain;padding:24px;background:#fff}
 /* pages with toc: false (e.g. the vehicles overview): give the empty TOC column to the content */
 .hextra-toc:empty{display:none}
+/* model shortcode (layouts/_shortcodes/model.html) */
+.content figure.model model-viewer{display:block;width:100%;height:clamp(320px,55vw,520px);background:linear-gradient(180deg,#ffffff 0%,#f6f5f2 60%,#e9e6e0 100%);border-radius:8px;--poster-color:transparent}
+.content figure.model model-viewer::part(default-poster){background-size:contain;background-position:center;background-repeat:no-repeat}
+.content figure.model .model-hint{opacity:.8}
+/* turntable shortcode (layouts/_shortcodes/turntable.html) */
+.content figure.turntable-figure{margin:1.6em 0}
+.content .turntable{background:linear-gradient(180deg,#ffffff 0%,#f6f5f2 60%,#e9e6e0 100%);border-radius:8px;cursor:grab;touch-action:pan-y;user-select:none;outline-offset:3px}
+.content .turntable.dragging{cursor:grabbing}
+.content .turntable img{display:block;width:100%;height:auto;margin:0;border-radius:8px;pointer-events:none}
+.content figure.turntable-figure figcaption{margin-top:8px;font-size:14px;opacity:.75}

@@ -3,3 +3,7 @@ public/
 _site/
 resources/_gen/
 .hugo_build.lock
+
+# Blender source files: keep them out of the public repo (export .glb for the site)
+*.blend
+*.blend1
