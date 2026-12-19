@@ -12,3 +12,5 @@ resources/_gen/
 static/lib/rerun/
 # intermediate files of the post scripts in raw/ (e.g. make-replay.py)
 raw/**/build/
+# rosbags (MCAP): too large for the repo and not needed for the build; posts use the .rrd made from them
+*.mcap
