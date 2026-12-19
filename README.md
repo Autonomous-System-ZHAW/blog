@@ -80,8 +80,9 @@ Videos: use the video shortcode with a still image that is shown before playing
 ```
 
 Recordings (rosbags): convert them to a Rerun recording (`.rrd`) and show it with the rerun
-shortcode; the viewer (about 20 MB) loads by itself when it comes near the screen. Example and scripts: `raw/athena/mpc-test/`
-(`make-replay.py`, then `make-rerun.py`; the rerun-sdk version must match `scripts/fetch-rerun-viewer.sh`).
+shortcode; the viewer (about 20 MB) loads by itself when it comes near the screen. Examples and scripts: `raw/athena/mpc-test/`
+(`make-replay.py`, then `make-rerun.py`) and `raw/athena/ViL-testing/make-rerun.py` (one step); both take the car
+model from `raw/athena/rerun_car.py`. The rerun-sdk version must match `scripts/fetch-rerun-viewer.sh`.
 The camera video is not in the `.rrd`: it plays as a normal video over Rerun's empty camera view and follows
 Rerun's time (Rerun's own web video player flickered); `video_box` is that view's size in % as in the blueprint.
 
