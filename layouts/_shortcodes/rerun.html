@@ -1,0 +1,37 @@
+{{- /* Rerun viewer for a recording (.rrd) next to index.md: video, 3D and plots on one timeline.
+       Usage: {{< rerun rrd="drive.rrd" video="drive.mp4" frames="drive-frames.json" video_box="60 70"
+                        poster="drive-poster.jpg" alt="…" caption="…" >}}
+       The viewer (about 20 MB) loads by itself when it comes near the screen; until then the poster is shown.
+       Optional video: played in a plain <video> over Rerun's (empty) camera view, kept in step with Rerun's time
+       (Rerun's own web video player flickered). frames: JSON {fps, frame_t} with the data time of each frame.
+       video_box: width and height of that camera view in % (top left; height of the area above the time bar),
+       as set in the .rrd's blueprint (raw/athena/mpc-test/make-rerun.py).
+       Viewer files: static/lib/rerun/, downloaded by scripts/fetch-rerun-viewer.sh (not in git).
+       Make the .rrd with the same rerun-sdk version as the viewer. Script: assets/js/rerun-embed.js. */ -}}
+{{- $rrd := .Page.Resources.Get (.Get "rrd") -}}
+{{- if not $rrd }}{{ errorf "rerun: %q not found next to %s" (.Get "rrd") .Page.File.Path }}{{ end -}}
+{{- if not (fileExists "static/lib/rerun/index.js") }}{{ warnf "rerun: viewer missing in static/lib/rerun/, run scripts/fetch-rerun-viewer.sh" }}{{ end -}}
+{{- $poster := "" -}}
+{{- with .Get "poster" }}{{ with $.Page.Resources.Get . }}{{ $poster = . }}{{ end }}{{ end -}}
+{{- $video := "" }}{{ $frames := "" -}}
+{{- with .Get "video" }}{{ $video = $.Page.Resources.Get . }}{{ if not $video }}{{ errorf "rerun: video %q not found next to %s" . $.Page.File.Path }}{{ end }}{{ end -}}
+{{- with .Get "frames" }}{{ $frames = $.Page.Resources.Get . }}{{ if not $frames }}{{ errorf "rerun: frames %q not found next to %s" . $.Page.File.Path }}{{ end }}{{ end -}}
+{{- if and $video (not $frames) }}{{ errorf "rerun: video needs frames= in %s" .Page.File.Path }}{{ end -}}
+{{- $box := split (.Get "video_box" | default "60 70") " " -}}
+{{- $js := resources.Get "js/rerun-embed.js" | minify | fingerprint -}}
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" defer></script>
+<figure class="rerun" data-rrd="{{ $rrd.RelPermalink }}" data-lib="{{ "lib/rerun/index.js" | relURL }}"
+ {{- with $frames }} data-frames="{{ .RelPermalink }}"{{ end }}>
+ <div class="rerun-box" style="--video-w:{{ index $box 0 }}%;--video-h:{{ div (float (index $box 1)) 100 }}">
+  {{- with $poster }}
+  <img class="rerun-poster" src="{{ .RelPermalink }}" alt="{{ $.Get "alt" }}" width="{{ .Width }}" height="{{ .Height }}">
+  {{- end }}
+  <button type="button" class="rerun-load">Loading viewer…</button>
+  <div class="rerun-canvas"></div>
+  {{- with $video }}
+  <video class="rerun-video" src="{{ .RelPermalink }}" muted playsinline preload="auto" hidden></video>
+  {{- end }}
+  <button type="button" class="rerun-fullscreen" aria-label="Fullscreen" title="Fullscreen" hidden>⛶</button>
+ </div>
+ <figcaption>{{ with .Get "caption" }}{{ . | markdownify }} {{ end }}<span class="rerun-hint">Viewer: <a href="https://rerun.io">Rerun</a>, loaded from this site; no usage data is sent.</span></figcaption>
+</figure>

@@ -7,3 +7,8 @@ resources/_gen/
 # Blender source files: keep them out of the public repo (export .glb for the site)
 *.blend
 *.blend1
+
+# Rerun web viewer: downloaded by scripts/fetch-rerun-viewer.sh (75 MB .wasm), not in git
+static/lib/rerun/
+# intermediate files of the post scripts in raw/ (e.g. make-replay.py)
+raw/**/build/

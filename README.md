@@ -16,6 +16,7 @@ The theme is a git submodule, so clone with:
 git clone --recurse-submodules https://github.com/Autonomous-System-ZHAW/blog.git
 # already cloned without it:
 git submodule update --init
+scripts/fetch-rerun-viewer.sh   # Rerun web viewer for the rerun shortcode (75 MB, not in git)
 ```
 
 ## What goes where?
@@ -30,7 +31,7 @@ git submodule update --init
 | Menu, search, theme settings | `hugo.toml` |
 | Look and feel (colour, font, home cards, figures) | `assets/css/custom.css` |
 | Footer | `layouts/_partials/custom/footer.html` |
-| Own shortcodes (figure, video) | `layouts/_shortcodes/` |
+| Own shortcodes (figure, video, model, turntable, rerun) | `layouts/_shortcodes/` |
 | Files used by several pages (PDFs, datasets) | `static/files/` → `/files/<file>` |
 | Preview image when a link is shared | `images: ["plot.png"]` in the front matter; default: `static/images/og-default.png` |
 | Font (Schibsted Grotesk, self-hosted) | `static/fonts/` |
@@ -76,6 +77,16 @@ Videos: use the video shortcode with a still image that is shown before playing
 
 ```
 {{< video src="clip.mp4" poster="clip-poster.jpg" caption="Caption text." >}}
+```
+
+Recordings (rosbags): convert them to a Rerun recording (`.rrd`) and show it with the rerun
+shortcode; the viewer (about 20 MB) loads by itself when it comes near the screen. Example and scripts: `raw/athena/mpc-test/`
+(`make-replay.py`, then `make-rerun.py`; the rerun-sdk version must match `scripts/fetch-rerun-viewer.sh`).
+The camera video is not in the `.rrd`: it plays as a normal video over Rerun's empty camera view and follows
+Rerun's time (Rerun's own web video player flickered); `video_box` is that view's size in % as in the blueprint.
+
+```
+{{< rerun rrd="drive.rrd" video="drive.mp4" frames="drive-frames.json" video_box="60 70" poster="drive-poster.jpg" alt="…" caption="Caption text." >}}
 ```
 
 New posts start with `draft: true` and only go online once that is set to `false`.

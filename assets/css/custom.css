@@ -39,3 +39,21 @@ html,body{font-family:"Schibsted Grotesk",system-ui,sans-serif}
 .content .turntable.dragging{cursor:grabbing}
 .content .turntable img{display:block;width:100%;height:auto;margin:0;border-radius:8px;pointer-events:none}
 .content figure.turntable-figure figcaption{margin-top:8px;font-size:14px;opacity:.75}
+/* rerun shortcode (layouts/_shortcodes/rerun.html): Rerun viewer, loaded on click */
+.content figure.rerun{margin:1.6em 0}
+.content .rerun-box{position:relative;height:clamp(420px,58vw,560px);background:#0d1011;border-radius:8px;overflow:hidden}
+.content .rerun-box:fullscreen{height:100vh;border-radius:0}
+.content .rerun-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;margin:0;border-radius:0;opacity:.55}
+.content .rerun-load{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:2;padding:12px 20px;border:0;border-radius:8px;background:hsl(9 74% 45%);color:#fff;font:600 16px/1.2 inherit;cursor:pointer;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+.content .rerun-load span{font-weight:400;opacity:.85}
+.content .rerun-load:disabled{cursor:progress;opacity:.9}
+.content .rerun-canvas{position:absolute;inset:0;width:100%;height:100%} /* Rerun sets position:relative inline: the size must not depend on inset */
+.content .rerun-canvas canvas{display:block;width:100%;height:100%}
+.content .rerun-box.ready .rerun-poster,.content .rerun-box.ready .rerun-load{display:none}
+/* the camera video lies over Rerun's empty camera view: top left, --video-w of the width and --video-h (a fraction)
+   of the height above the time bar (31 px when collapsed); 1 px less for the view's border */
+.content .rerun-video{position:absolute;left:0;top:0;z-index:1;width:calc(var(--video-w) - 1px);height:calc((100% - 31px) * var(--video-h) - 1px);margin:0;border-radius:0;background:#0d1011;object-fit:contain;pointer-events:none}
+.content .rerun-fullscreen{position:absolute;right:8px;bottom:44px;z-index:3;width:34px;height:34px;border:0;border-radius:6px;background:rgba(255,255,255,.14);color:#fff;font-size:18px;cursor:pointer}
+.content .rerun-fullscreen:hover{background:rgba(255,255,255,.26)}
+.content figure.rerun figcaption{margin-top:8px;font-size:14px;opacity:.75}
+.content figure.rerun figcaption a{display:inline;cursor:pointer}

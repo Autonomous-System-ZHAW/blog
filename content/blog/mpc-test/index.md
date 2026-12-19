@@ -16,7 +16,20 @@ The question: does the simulation behave like the real car?
 
 ## The real car on the track
 
-{{< video src="mpc-testing.mp4" poster="mpc-testing-poster.jpg" caption="Athena on the peanut track in the lab (22 s, muted by default)." >}}
+On 19 December we recorded a drive with everything in one rosbag: the lab camera,
+Vicon and the car's own data. Below it is in [Rerun](https://rerun.io), a viewer for
+robot data: the camera on the left with speed and steering below it, and on the right
+a 3D view of the lab with the reference path, the path driven so far and Athena's
+CAD model at the position Vicon measured. Press play or drag along the time bar at
+the bottom; drag in the 3D view to turn it.
+
+{{< rerun rrd="drive.rrd" video="drive.mp4" frames="drive-frames.json" video_box="60 70" poster="drive-poster.jpg" alt="Lab camera view of Athena on the track, while the viewer loads" caption="Drive on 19 December, 57 s; the MPC drives from about 15 s to 55 s. The cyan line in the video is the trail from Vicon, drawn into the camera image. Red: path from Vicon, blue: the car's localisation." >}}
+
+In this drive the MPC covers about 37 m, roughly three laps of the 12 m reference.
+Measured with Vicon, the car stays within 16 cm of the reference, with a median of
+7 cm. The commanded speed goes up to 1 m/s and the steering command stays within ±15°.
+The car's own localisation is a median of 3 cm away from Vicon, and its speed matches
+Vicon's to within a few cm/s.
 
 ## Path: simulation and reality are close
 

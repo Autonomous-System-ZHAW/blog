@@ -5,6 +5,7 @@
 #
 # Hardening: only GitHub's own actions, pinned to commit SHAs;
 # Hugo is downloaded from the official release and verified by SHA-256;
+# so is the Rerun web viewer (scripts/fetch-rerun-viewer.sh; version and hash are in the script);
 # the Hextra theme is a git submodule pinned to a fixed commit.
 # To update Hugo: change HUGO_VERSION and HUGO_SHA256 (from hugo_<version>_checksums.txt).
 name: Publish blog
@@ -46,6 +47,9 @@ jobs:
           mkdir -p "$RUNNER_TEMP/hugo"
           tar -xzf "$RUNNER_TEMP/$file" -C "$RUNNER_TEMP/hugo" hugo
           echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+
+      - name: Install Rerun web viewer
+        run: scripts/fetch-rerun-viewer.sh
 
       # provides the site's current address (custom domain, otherwise github.io/blog)
       - id: pages
