@@ -12,7 +12,7 @@ Raw material lives in `raw/<vehicle>/<topic>/` (not published; the repo is publi
 It becomes `content/blog/<topic>/index.md` (or `content/student-work/<name>/index.md` for student work):
 - Front matter as in `archetypes/default.md` or `archetypes/student-work.md`, always `draft: true`.
 - Names of students only with their consent; ask.
-- Only copy images/files into the post folder that the text uses; generate plots from CSV as SVG or PNG.
+- Only move images/files into the post folder that the text uses, then delete them from `raw/` (one copy only; the post folder holds the published version); generate plots from CSV as SVG or PNG, with scripts writing straight into the post folder.
 - Plots/images via `{{< figure >}}`, videos via `{{< video >}}` with a poster frame (ffmpeg); set `images: [...]` in front matter for the share preview.
 - English, British spelling, factual tone. Don't invent anything that isn't in the raw material; report gaps to the person as questions.
 - Then build with `hugo -D` and check the output.

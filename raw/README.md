@@ -21,9 +21,14 @@ Ask Claude Code, for example:
 
 > Turn `raw/athena/lidar-test` into a blog post.
 
-This creates `content/athena/lidar-test/index.md` with `draft: true`. Matching images
+This creates `content/blog/lidar-test/index.md` with `draft: true`. Matching images
 and data are copied into the post folder, and plots are generated from CSV files where
 useful. Then read it, adjust it and set `draft: false`.
+
+After that, the post folder holds the published version of each image. To change an
+image, replace it in `content/blog/<topic>/` and delete the copy here, so there is only
+one file to keep up to date. Scripts that generate plots write straight into the post
+folder.
 
 ## Note on size
 
